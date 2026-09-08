@@ -72,28 +72,28 @@ remaku/
 ## 快速開始
 
 ```powershell
-make setup        # 建立虛擬環境並安裝依賴
-make dev          # 熱重載執行（需要 nodemon）
+just setup        # 建立虛擬環境並安裝依賴
+just dev          # 熱重載執行（需要 nodemon）
 ```
 
-執行 `make` 可查看所有可用目標。
+執行 `just` 可查看所有可用指令。
 
 ## 開發指令
 
 | 指令                | 說明                                |
 | ------------------- | ----------------------------------- |
-| `make setup`        | 建立虛擬環境並安裝依賴              |
-| `make sync`         | 同步依賴                            |
-| `make dev`          | 熱重載執行                          |
-| `make test`         | 執行測試（含覆蓋率報表）            |
-| `make lint`         | 執行 ruff 程式碼檢查                |
-| `make format`       | 執行 ruff 格式化                    |
-| `make format-check` | 檢查格式但不變更                    |
-| `make typecheck`    | 執行 pyright 型別檢查               |
-| `make check-all`    | 執行 lint、格式檢查、型別檢查與測試 |
-| `make translate`    | 更新並編譯翻譯檔案                  |
-| `make build`        | 建置安裝程式                        |
-| `make clean`        | 清除所有建置產物與快取              |
+| `just setup`        | 建立虛擬環境並安裝依賴              |
+| `just sync`         | 同步依賴                            |
+| `just dev`          | 熱重載執行                          |
+| `just test`         | 執行測試（含覆蓋率報表）            |
+| `just lint`         | 執行 ruff 程式碼檢查                |
+| `just format`       | 執行 ruff 格式化                    |
+| `just format-check` | 檢查格式但不變更                    |
+| `just typecheck`    | 執行 pyright 型別檢查               |
+| `just check-all`    | 執行 lint、格式檢查、型別檢查與測試 |
+| `just translate`    | 更新並編譯翻譯檔案                  |
+| `just build`        | 建置安裝程式                        |
+| `just clean`        | 清除所有建置產物與快取              |
 
 ## 程式碼風格
 
@@ -102,14 +102,14 @@ make dev          # 熱重載執行（需要 nodemon）
 
 ## 多國語言
 
-使用者可見的字串請用 `self.tr()` 或 `QCoreApplication.translate()` 包裝。執行 `make translate` 更新並編譯 `.ts` / `.qm` 檔案。
+使用者可見的字串請用 `self.tr()` 或 `QCoreApplication.translate()` 包裝。執行 `just translate` 更新並編譯 `.ts` / `.qm` 檔案。
 
 ## 測試
 
 執行所有測試：
 
 ```bash
-make test
+just test
 ```
 
 執行單一測試檔：
@@ -120,4 +120,4 @@ uv run pytest tests/path/to/test_file.py
 
 ## 提交前檢查
 
-送出 Pull Request 前，請執行 `make check-all` 確保全部通過。
+送出 Pull Request 前，請執行 `just check-all` 確保全部通過。
