@@ -5,9 +5,10 @@ import { zhTW } from '@fumadocs/language/zh-tw'
 import { uiTranslations } from 'fumadocs-ui/i18n'
 
 import { Logo } from '@/components/logo'
-import { i18n } from '@/i18n/config'
 
-import { appName, githubUrl } from './shared'
+import { githubUrl } from './git'
+import { i18n } from './i18n'
+import { SITE } from './site'
 
 export const translations = i18n
   .translations()
@@ -32,10 +33,10 @@ export function baseOptions(lang: string): BaseLayoutProps {
       title: (
         <>
           <Logo className='size-8' />
-          <span className='font-semibold'>{appName}</span>
+          <span className='font-semibold'>{SITE.name}</span>
         </>
       ),
-      url: `/${lang}`,
+      url: lang === 'en' ? '/' : `/${lang}`,
     },
     githubUrl,
     links: [],

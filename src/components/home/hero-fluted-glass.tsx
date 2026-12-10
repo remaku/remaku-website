@@ -1,5 +1,3 @@
-'use client'
-
 import { FlutedGlass } from '@paper-design/shaders-react'
 import { useTheme } from 'fumadocs-ui/provider/base'
 import { useEffect, useState } from 'react'

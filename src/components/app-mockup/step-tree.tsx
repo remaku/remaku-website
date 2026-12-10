@@ -1,5 +1,3 @@
-'use client'
-
 import type { LucideIcon } from 'lucide-react'
 
 import {
@@ -19,10 +17,10 @@ import {
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 
-import { useDescribeStep } from '@/hooks/use-describe-step'
 import { cn } from '@/lib/cn'
 
 import { Card } from './card'
+import { createStepDescription } from './describe-step'
 
 type StepCommon = {
   skip?: boolean
@@ -203,7 +201,7 @@ type StepTreeProps = {
   animateEntries?: boolean
 }
 
-const stepIcons: Record<Step['type'], LucideIcon> = {
+export const stepIcons: Record<Step['type'], LucideIcon> = {
   key: KeyboardIcon,
   delay: ClockIcon,
   text_input: KeyboardIcon,
@@ -306,7 +304,7 @@ function StepTreeNode(props: { depth: number; step: Step }) {
 function ContainerNode(props: { depth: number; step: Step }) {
   const { depth, step } = props
   const [expanded, setExpanded] = useState(true)
-  const describeStep = useDescribeStep()
+  const describeStep = createStepDescription()
   const Icon = stepIcons[step.type]
   const children = getContainerChildren(step) ?? []
   const childDepth = depth + 1
@@ -348,7 +346,7 @@ function ContainerNode(props: { depth: number; step: Step }) {
 
 function LeafNode(props: { depth: number; step: Step }) {
   const { depth, step } = props
-  const describeStep = useDescribeStep()
+  const describeStep = createStepDescription()
   const Icon = stepIcons[step.type]
 
   return (

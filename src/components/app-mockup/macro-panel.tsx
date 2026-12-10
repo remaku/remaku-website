@@ -1,5 +1,6 @@
 import { PlusIcon } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+
+import { m } from '@/paraglide/messages'
 
 import { Button } from './button'
 import { Card } from './card'
@@ -17,15 +18,14 @@ type MacroPanelProps = {
 
 export function MacroPanel(props: MacroPanelProps) {
   const { macros } = props
-  const t = useTranslations()
 
   return (
     <Card className='flex flex-col p-3'>
       <div className='mb-4 flex items-center justify-between gap-3'>
-        <p className='text-2xl font-medium'>{t('home.mockup.macros.title')}</p>
+        <p className='text-2xl font-medium'>{m.home_mockup_macros_title()}</p>
         <Button type='button'>
           <PlusIcon className='size-4' />
-          <span>{t('home.mockup.macros.add')}</span>
+          <span>{m.home_mockup_macros_add()}</span>
         </Button>
       </div>
       <List className='gap-3'>

@@ -1,10 +1,10 @@
-import { defineConfig } from '@nelsonlaidev/oxlint-config'
+import { defineConfig, react, tailwindcss } from '@nelsonlaidev/oxlint-config'
 
 export default defineConfig({
-  custom: {
-    tailwindcss: {
-      entryPoint: 'src/styles/globals.css',
-      ignore: ['not-prose'],
+  overrides: [react(), tailwindcss()],
+  settings: {
+    'better-tailwindcss': {
+      entryPoint: './src/styles/index.css',
     },
   },
 })

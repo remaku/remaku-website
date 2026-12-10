@@ -1,49 +1,22 @@
 # Remaku Website
 
-The official website and documentation for [Remaku](https://github.com/remaku/remaku), a free, open-source visual macro tool for Windows.
+The official website and documentation for [Remaku](https://github.com/remaku/remaku), built with TanStack Start and TypeScript.
 
-## Tech Stack
+## Local development
 
-- **Next.js 16** with App Router
-- **Fumadocs** for documentation (MDX)
-- **next-intl** for i18n (en, zh-TW, zh-CN)
-- **Tailwind CSS 4** for styling
-- **Bun** as package manager
+You’ll need Node.js 24+ and the pnpm version pinned in [`package.json`](package.json). Run the commands below from the repository root.
 
-## Getting Started
+See the [environment schema](.env.schema) for optional environment variables.
 
 ```bash
-bun install
-bun run dev
+pnpm install
+pnpm env:check
+pnpm env:generate
+pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the result.
-
-## Scripts
-
-| Script             | Description              |
-| ------------------ | ------------------------ |
-| `bun dev`          | Start development server |
-| `bun run build`    | Build for production     |
-| `bun start`        | Start production server  |
-| `bun lint`         | oxlint                   |
-| `bun format`       | Format with oxfmt        |
-| `bun format:check` | Check formatting         |
-| `bun typecheck`    | Run type checking        |
-
-## Project Structure
-
-| Directory                 | Description                 |
-| ------------------------- | --------------------------- |
-| `src/app/[locale]/(home)` | Landing page                |
-| `src/app/[locale]/docs`   | Documentation pages         |
-| `src/app/[locale]/og`     | Open Graph image generation |
-| `src/app/api/search`      | Search API                  |
-| `src/components/`         | React components            |
-| `src/lib/`                | Shared utilities            |
-| `content/docs/`           | MDX documentation files     |
-| `messages/`               | i18n translation files      |
+Open [localhost:3000](http://localhost:3000). For other commands, see [`package.json`](package.json).
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).

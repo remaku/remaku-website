@@ -1,0 +1,16 @@
+bradlc
+fumadocs
+googlebot
+inlang
+nelsonlaidev
+noto
+paraglide
+pydirectinput
+pytest
+remaku
+remakuhq
+satteri
+takumi
+tsgolint
+umami
+unifiedjs

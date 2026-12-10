@@ -1,13 +1,11 @@
-'use client'
-
 import type { Macro, Step } from '@/components/app-mockup'
 
-import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 import { KeystrokeDisplay, MacroPanel, Shell, StepTree, Toolbar } from '@/components/app-mockup'
 import { FeatureContent } from '@/components/home/feature-content'
 import { FeatureShowcase } from '@/components/home/feature-showcase'
+import { m } from '@/paraglide/messages'
 
 const allSteps: Step[] = [
   { type: 'key', key: 'x' },
@@ -31,9 +29,7 @@ function deactivateSteps(steps: Step[]): Step[] {
 }
 
 export function MacroRecorderSection() {
-  const t = useTranslations()
-
-  const macros: Macro[] = [{ label: t('home.mockup.macros.spreadsheet'), active: true }]
+  const macros: Macro[] = [{ label: m.home_mockup_macros_spreadsheet(), active: true }]
 
   const [steps, setSteps] = useState<Step[]>([])
   const [displayKey, setDisplayKey] = useState<{ id: string; label: string } | null>(null)
@@ -78,9 +74,9 @@ export function MacroRecorderSection() {
   return (
     <FeatureShowcase image='/images/remaku-wallpaper-3.png'>
       <FeatureContent
-        title={t('home.features.macroRecorder.title')}
-        description={t('home.features.macroRecorder.description')}
-        cta={t('home.features.macroRecorder.cta')}
+        title={m.home_features_macroRecorder_title()}
+        description={m.home_features_macroRecorder_description()}
+        cta={m.home_features_macroRecorder_cta()}
         href='/docs/features'
       />
 
@@ -95,7 +91,7 @@ export function MacroRecorderSection() {
         {displayKey && (
           <KeystrokeDisplay
             className='absolute bottom-4 left-4 z-10'
-            label={t('home.features.macroRecorder.recording')}
+            label={m.home_features_macroRecorder_recording()}
             keys={[displayKey]}
           />
         )}
