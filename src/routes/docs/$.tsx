@@ -40,7 +40,7 @@ const loader = createServerFn({ method: 'GET' })
       publishedAt: page.data.publishedAt,
       updatedAt: page.data.lastModified,
       markdownUrl: getPageMarkdownUrl(page).url,
-      pageTree: await source.serializePageTree(source.getPageTree()),
+      pageTree: await source.serializePageTree(source.getPageTree(data.locale)),
     }
   })
 
