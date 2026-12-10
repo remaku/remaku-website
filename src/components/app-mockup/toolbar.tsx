@@ -1,7 +1,7 @@
-import { useToolbarItems } from '@/hooks/use-toolbar-items'
+import { getToolbarItems } from './toolbar-items'
 
 export function Toolbar() {
-  const items = useToolbarItems()
+  const items = getToolbarItems()
 
   return (
     <div className='flex items-center gap-1 px-3 py-1'>

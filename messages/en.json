@@ -1,186 +1,123 @@
 {
-  "site": {
-    "description": "Remaku is a free, open-source visual macro tool for Windows. Automate any desktop app with image recognition, keyboard and mouse actions"
-  },
-  "notFound": {
-    "title": "Page not found",
-    "description": "The page you're looking for doesn't exist or has been moved.",
-    "backHome": "Back to home"
-  },
-  "error": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Please try again.",
-    "retry": "Try again"
-  },
-  "download": {
-    "metadata": {
-      "title": "Download",
-      "description": "Download the latest stable version of Remaku for Windows, or get an older release from the version archive."
-    },
-    "hero": {
-      "title": "Get Remaku for Windows.",
-      "description": "Install the latest stable build, or pick an older version if you need to roll back."
-    },
-    "latest": {
-      "label": "Latest stable release",
-      "title": "Remaku {version}",
-      "published": "Published {date}",
-      "primaryCta": "Download for Windows",
-      "releaseNotes": "Release notes"
-    },
-    "fallback": {
-      "title": "Release details are temporarily unavailable.",
-      "description": "The download button still points to GitHub's latest installer. Older versions will reappear after the release list can be loaded."
-    },
-    "details": {
-      "platform": "Platform",
-      "platformValue": "Windows",
-      "file": "Installer",
-      "source": "Source",
-      "sourceValue": "GitHub"
-    },
-    "versions": {
-      "eyebrow": "Version archive",
-      "title": "Older stable versions",
-      "published": "Published {date}",
-      "download": "Download",
-      "releaseNotes": "Notes",
-      "empty": "Older versions are temporarily unavailable."
-    }
-  },
-  "wheelspinCalculator": {
-    "title": "CR Calculator — 86,000 CR per 22B",
-    "label": "Your available CR:",
-    "placeholder": "e.g. 6000000",
-    "canBuy": "You can buy {count} cars.",
-    "defaultCost": "Default config ({count} cars) costs {cost} CR.",
-    "warning": "Warning: You need at least {cost} CR for the default {count}-car setup."
-  },
-  "home": {
-    "hero": {
-      "eyebrow": "Open-source macro automation",
-      "h1": "Automate any game or desktop app — visually, without writing a single line of code.",
-      "primaryCta": "Download Free",
-      "secondaryCta": "Read Docs",
-      "describeStep": {
-        "key": "Press {key}",
-        "delay": "Wait {ms} ms",
-        "wait_image": "Wait for {template}",
-        "hold_key_until_gone": "Hold {key} until {template} gone",
-        "text_input": "Type {text}",
-        "wait_number": "Wait for number {operator} {value}",
-        "if_number": "If number {operator} {value}",
-        "repeat_until_number": "Repeat until number {operator} {value}",
-        "repeat": "Repeat {count} times",
-        "if_image": "If {template}",
-        "if_any_image": "If any image matched",
-        "grid_nav": "Grid {rows} rows",
-        "mouse_click_coord": "{button} click at ({x}, {y})",
-        "mouse_click_image": "{button} click at {template}",
-        "mouse_move_coord": "Move to ({x}, {y})",
-        "mouse_move_image": "Move to {template}",
-        "mouse_scroll": "Scroll {clicks}",
-        "button_left": "Left",
-        "button_right": "Right",
-        "button_middle": "Middle"
-      }
-    },
-    "mockup": {
-      "toolbar": {
-        "file": "File",
-        "edit": "Edit",
-        "help": "Help",
-        "run": "Run",
-        "record": "Record",
-        "add": "Add",
-        "delete": "Delete",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "undo": "Undo",
-        "redo": "Redo"
-      },
-      "macros": {
-        "title": "Macros",
-        "add": "Add",
-        "autoCrafting": "Auto Crafting",
-        "spreadsheet": "Spreadsheet"
-      },
-      "properties": {
-        "title": "Wait for Crafting Ready",
-        "skip": "Skip",
-        "note": "Note",
-        "notePlaceholder": "Add a note for this step",
-        "template": "Template",
-        "templateAlt": "Crafting Ready template preview",
-        "templateName": "Crafting Ready",
-        "matchMode": "Match Mode",
-        "matchModeValue": "Fast: grayscale",
-        "captureScreen": "Capture Screen"
-      },
-      "status": "Ready"
-    },
-    "intro": {
-      "lead": "Farming resources, crafting items, filling spreadsheets — stop doing the same clicks over and over.",
-      "emphasis": "remaku watches your screen, so you don't have to."
-    },
-    "features": {
-      "eyebrow": "Why remaku",
-      "title": "Macros that survive resolution changes, window moves, and UI updates.",
-      "visualEditor": {
-        "title": "Visual editor",
-        "description": "Build macros by arranging steps in a tree. Drag, drop, reorder — no scripts, no code, no guesswork.",
-        "cta": "Learn about the visual editor"
-      },
-      "imageRecognition": {
-        "title": "Image recognition",
-        "description": "Click what you see, not where you guess. remaku matches screen regions in real time so your macros keep working even when things move.",
-        "cta": "Learn about image recognition",
-        "target": "Target",
-        "matched": "Matched",
-        "confidence": "99% match"
-      },
-      "macroRecorder": {
-        "title": "Macro recorder",
-        "description": "Just press record and play — remaku captures every keystroke, click, and image match in real time. No manual step entry needed.",
-        "cta": "Learn about the macro recorder",
-        "recording": "Recording macro",
-        "liveInput": "Live input"
-      }
-    },
-    "workflow": {
-      "eyebrow": "How it works",
-      "title": "Three steps to your first macro.",
-      "steps": {
-        "0": "Screenshot the button, icon, or text you want remaku to watch for.",
-        "1": "Add actions — clicks, keypresses, waits — in a visual step tree.",
-        "2": "Hit run. Repeat as many times as you need."
-      }
-    },
-    "cta": {
-      "title": "Ready to stop clicking?",
-      "primaryCta": "Download Free",
-      "secondaryCta": "Source Code"
-    },
-    "footer": {
-      "status": "Open-source and actively maintained",
-      "navigationLabel": "Footer navigation",
-      "columns": {
-        "product": "Product",
-        "resources": "Docs & Resources",
-        "community": "Community",
-        "project": "Project"
-      },
-      "links": {
-        "docs": "Docs",
-        "download": "Download",
-        "features": "Features",
-        "imageRecognition": "Image recognition",
-        "keyboardShortcuts": "Keyboard shortcuts",
-        "sourceCode": "Source code",
-        "license": "License"
-      },
-      "copyright": "© {year} Remaku",
-      "openSource": "Open-source automation tool"
-    }
-  }
+  "home_og_title": "Visual macros",
+  "home_og_description": "for games and desktop apps.",
+  "site_description": "Remaku is a free, open-source visual macro tool for Windows. Automate any desktop app with image recognition, keyboard and mouse actions",
+  "notFound_title": "Page not found",
+  "notFound_description": "The page you're looking for doesn't exist or has been moved.",
+  "notFound_backHome": "Back to home",
+  "error_title": "Something went wrong",
+  "error_description": "An unexpected error occurred. Please try again.",
+  "error_retry": "Try again",
+  "download_metadata_title": "Download",
+  "download_metadata_description": "Download the latest stable version of Remaku for Windows, or get an older release from the version archive.",
+  "download_hero_title": "Get Remaku for Windows.",
+  "download_hero_description": "Install the latest stable build, or pick an older version if you need to roll back.",
+  "download_latest_label": "Latest stable release",
+  "download_latest_title": "Remaku {version}",
+  "download_latest_published": "Published {date}",
+  "download_latest_primaryCta": "Download for Windows",
+  "download_latest_releaseNotes": "Release notes",
+  "download_fallback_title": "Release details are temporarily unavailable.",
+  "download_fallback_description": "The download button still points to GitHub's latest installer. Older versions will reappear after the release list can be loaded.",
+  "download_details_platform": "Platform",
+  "download_details_platformValue": "Windows",
+  "download_details_file": "Installer",
+  "download_details_source": "Source",
+  "download_details_sourceValue": "GitHub",
+  "download_versions_eyebrow": "Version archive",
+  "download_versions_title": "Older stable versions",
+  "download_versions_published": "Published {date}",
+  "download_versions_download": "Download",
+  "download_versions_releaseNotes": "Notes",
+  "download_versions_empty": "Older versions are temporarily unavailable.",
+  "home_hero_eyebrow": "Open-source macro automation",
+  "home_hero_h1": "Automate any game or desktop app — visually, without writing a single line of code.",
+  "home_hero_primaryCta": "Download Free",
+  "home_hero_secondaryCta": "Read Docs",
+  "home_hero_describeStep_key": "Press {key}",
+  "home_hero_describeStep_delay": "Wait {ms} ms",
+  "home_hero_describeStep_wait_image": "Wait for {template}",
+  "home_hero_describeStep_hold_key_until_gone": "Hold {key} until {template} gone",
+  "home_hero_describeStep_text_input": "Type {text}",
+  "home_hero_describeStep_wait_number": "Wait for number {operator} {value}",
+  "home_hero_describeStep_if_number": "If number {operator} {value}",
+  "home_hero_describeStep_repeat_until_number": "Repeat until number {operator} {value}",
+  "home_hero_describeStep_repeat": "Repeat {count} times",
+  "home_hero_describeStep_if_image": "If {template}",
+  "home_hero_describeStep_if_any_image": "If any image matched",
+  "home_hero_describeStep_grid_nav": "Grid {rows} rows",
+  "home_hero_describeStep_mouse_click_coord": "{button} click at ({x}, {y})",
+  "home_hero_describeStep_mouse_click_image": "{button} click at {template}",
+  "home_hero_describeStep_mouse_move_coord": "Move to ({x}, {y})",
+  "home_hero_describeStep_mouse_move_image": "Move to {template}",
+  "home_hero_describeStep_mouse_scroll": "Scroll {clicks}",
+  "home_hero_describeStep_button_left": "Left",
+  "home_hero_describeStep_button_right": "Right",
+  "home_hero_describeStep_button_middle": "Middle",
+  "home_mockup_toolbar_file": "File",
+  "home_mockup_toolbar_edit": "Edit",
+  "home_mockup_toolbar_help": "Help",
+  "home_mockup_toolbar_run": "Run",
+  "home_mockup_toolbar_record": "Record",
+  "home_mockup_toolbar_add": "Add",
+  "home_mockup_toolbar_delete": "Delete",
+  "home_mockup_toolbar_moveUp": "Move up",
+  "home_mockup_toolbar_moveDown": "Move down",
+  "home_mockup_toolbar_undo": "Undo",
+  "home_mockup_toolbar_redo": "Redo",
+  "home_mockup_macros_title": "Macros",
+  "home_mockup_macros_add": "Add",
+  "home_mockup_macros_autoCrafting": "Auto Crafting",
+  "home_mockup_macros_spreadsheet": "Spreadsheet",
+  "home_mockup_properties_title": "Wait for Crafting Ready",
+  "home_mockup_properties_skip": "Skip",
+  "home_mockup_properties_note": "Note",
+  "home_mockup_properties_notePlaceholder": "Add a note for this step",
+  "home_mockup_properties_template": "Template",
+  "home_mockup_properties_templateAlt": "Crafting Ready template preview",
+  "home_mockup_properties_templateName": "Crafting Ready",
+  "home_mockup_properties_matchMode": "Match Mode",
+  "home_mockup_properties_matchModeValue": "Fast: grayscale",
+  "home_mockup_properties_captureScreen": "Capture Screen",
+  "home_mockup_status": "Ready",
+  "home_intro_lead": "Farming resources, crafting items, filling spreadsheets — stop doing the same clicks over and over.",
+  "home_intro_emphasis": "remaku watches your screen, so you don't have to.",
+  "home_features_eyebrow": "Why remaku",
+  "home_features_title": "Macros that survive resolution changes, window moves, and UI updates.",
+  "home_features_visualEditor_title": "Visual editor",
+  "home_features_visualEditor_description": "Build macros by arranging steps in a tree. Drag, drop, reorder — no scripts, no code, no guesswork.",
+  "home_features_visualEditor_cta": "Learn about the visual editor",
+  "home_features_imageRecognition_title": "Image recognition",
+  "home_features_imageRecognition_description": "Click what you see, not where you guess. remaku matches screen regions in real time so your macros keep working even when things move.",
+  "home_features_imageRecognition_cta": "Learn about image recognition",
+  "home_features_imageRecognition_target": "Target",
+  "home_features_imageRecognition_matched": "Matched",
+  "home_features_imageRecognition_confidence": "99% match",
+  "home_features_macroRecorder_title": "Macro recorder",
+  "home_features_macroRecorder_description": "Just press record and play — remaku captures every keystroke, click, and image match in real time. No manual step entry needed.",
+  "home_features_macroRecorder_cta": "Learn about the macro recorder",
+  "home_features_macroRecorder_recording": "Recording macro",
+  "home_workflow_eyebrow": "How it works",
+  "home_workflow_title": "Three steps to your first macro.",
+  "home_workflow_steps_0": "Screenshot the button, icon, or text you want remaku to watch for.",
+  "home_workflow_steps_1": "Add actions — clicks, keypresses, waits — in a visual step tree.",
+  "home_workflow_steps_2": "Hit run. Repeat as many times as you need.",
+  "home_cta_title": "Ready to stop clicking?",
+  "home_cta_primaryCta": "Download Free",
+  "home_cta_secondaryCta": "Source Code",
+  "home_footer_status": "Open-source and actively maintained",
+  "home_footer_navigationLabel": "Footer navigation",
+  "home_footer_columns_product": "Product",
+  "home_footer_columns_resources": "Docs & Resources",
+  "home_footer_columns_community": "Community",
+  "home_footer_columns_project": "Project",
+  "home_footer_links_docs": "Docs",
+  "home_footer_links_download": "Download",
+  "home_footer_links_features": "Features",
+  "home_footer_links_imageRecognition": "Image recognition",
+  "home_footer_links_keyboardShortcuts": "Keyboard shortcuts",
+  "home_footer_links_sourceCode": "Source code",
+  "home_footer_links_license": "License",
+  "home_footer_copyright": "© {year} Remaku",
+  "nav_documentation": "Documentation"
 }

@@ -1,5 +1,3 @@
-'use client'
-
 import { FlutedGlass } from '@paper-design/shaders-react'
 
 type FeatureFlutedGlassProps = {

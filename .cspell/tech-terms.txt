@@ -1,0 +1,12 @@
+codegen
+doublestar
+dxgi
+grayscale
+keymap
+keypresses
+lightningcss
+linecap
+linejoin
+llms
+pyproject
+venv

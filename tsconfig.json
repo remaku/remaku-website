@@ -1,12 +1,11 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"],
-      "collections/*": ["./.source/*"]
-    }
+      "@/*": ["./src/*"]
+    },
+    "types": ["vite/client", "@nelsonlaidev/typescript-config/react"],
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo"
   },
-  "extends": "@nelsonlaidev/typescript-config/nextjs.json",
-  "exclude": ["node_modules"],
-  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"]
+  "extends": "@nelsonlaidev/typescript-config/tanstack-start.json",
+  "include": ["**/*.ts", "**/*.tsx"]
 }

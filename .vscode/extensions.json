@@ -1,3 +1,10 @@
 {
-  "recommendations": ["oxc.oxc-vscode", "bradlc.vscode-tailwindcss", "unifiedjs.vscode-mdx", "lokalise.i18n-ally"]
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "inlang.vs-code-extension",
+    "oxc.oxc-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "unifiedjs.vscode-mdx",
+    "varlock.env-spec-language"
+  ]
 }

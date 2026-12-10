@@ -1,12 +1,12 @@
-import { gitConfig, githubUrl } from '@/lib/shared'
+import { gitConfig, githubUrl } from '@/lib/git'
 
 const installerFileName = 'Remaku_Setup.exe'
 const releasesApiUrl = `https://api.github.com/repos/${gitConfig.user}/${gitConfig.appRepo}/releases?per_page=10`
 
 export const remakuInstallerFileName = installerFileName
-export const latestInstallerDownloadUrl = `${githubUrl}/releases/latest/download/${installerFileName}`
+const latestInstallerDownloadUrl = `${githubUrl}/releases/latest/download/${installerFileName}`
 
-export type RemakuRelease = {
+type RemakuRelease = {
   version: string
   publishedAt: string
   releaseUrl: string
@@ -26,17 +26,22 @@ const fallbackRelease: RemakuRelease = {
   downloadUrl: latestInstallerDownloadUrl,
 }
 
+let cached: { expires: number; result: Promise<RemakuReleasesResult> } | undefined
+
 export async function getRemakuReleases(): Promise<RemakuReleasesResult> {
+  if (!cached || cached.expires <= Date.now()) {
+    cached = { expires: Date.now() + 300_000, result: fetchReleases() }
+  }
+  return cached.result
+}
+
+async function fetchReleases(): Promise<RemakuReleasesResult> {
   try {
     const response = await fetch(releasesApiUrl, {
       headers: {
         Accept: 'application/vnd.github+json',
         'User-Agent': 'remaku-website',
         'X-GitHub-Api-Version': '2022-11-28',
-      },
-      next: {
-        revalidate: 60 * 5,
-        tags: ['github-releases'],
       },
     })
 

@@ -1,49 +1,34 @@
-'use client'
+import type { Macro } from '../app-mockup'
 
-import type { Macro, Step } from '../app-mockup'
-
+import { Link } from '@tanstack/react-router'
 import { BookOpenIcon, DownloadIcon } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 
+import { getAutoCraftingStep } from '@/components/app-mockup/auto-crafting'
 import { HeroFlutedGlass } from '@/components/home/hero-fluted-glass'
 import { buttonVariants } from '@/components/ui/button'
-import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
+import { m } from '@/paraglide/messages'
 
 import { MacroPanel, PropertiesPanel, Shell, StepTree, Toolbar } from '../app-mockup'
 
 export function HeroSection() {
-  const t = useTranslations()
-
-  const macros: Macro[] = [{ label: t('home.mockup.macros.autoCrafting'), active: true }]
-  const steps: Step[] = [
-    {
-      type: 'repeat',
-      count: 64,
-      steps: [
-        { type: 'wait_image', template: 'Crafting Ready', active: true },
-        { type: 'mouse_click', x: 150, y: 2032 },
-        { type: 'delay', ms: 500 },
-        { type: 'key', key: 'e' },
-      ],
-    },
-  ]
+  const macros: Macro[] = [{ label: m.home_mockup_macros_autoCrafting(), active: true }]
 
   return (
     <section className='relative flex h-[70vh] max-h-225 flex-col gap-12 overflow-hidden rounded-2xl border px-4 md:p-12'>
       <div className='flex flex-col items-center space-y-8 pt-8 text-center sm:items-start sm:text-left'>
         <p className='inline-block rounded-full border border-brand/50 px-3 py-2 text-xs font-medium text-brand'>
-          {t('home.hero.eyebrow')}
+          {m.home_hero_eyebrow()}
         </p>
-        <h1 className='text-2xl/tight font-medium sm:text-4xl/tight xl:text-5xl'>{t('home.hero.h1')}</h1>
+        <h1 className='text-2xl/tight font-medium sm:text-4xl/tight xl:text-5xl'>{m.home_hero_h1()}</h1>
         <div className='space-x-4'>
-          <Link href='/download' className={cn(buttonVariants({ variant: 'primary' }))}>
+          <Link to='/download' className={cn(buttonVariants({ variant: 'primary' }))}>
             <DownloadIcon className='size-4' />
-            {t('home.hero.primaryCta')}
+            {m.home_hero_primaryCta()}
           </Link>
-          <Link href='/docs' className={cn(buttonVariants({ variant: 'secondary' }))}>
+          <Link to='/docs/$' params={{ _splat: '' }} className={cn(buttonVariants({ variant: 'secondary' }))}>
             <BookOpenIcon className='size-4' />
-            {t('home.hero.secondaryCta')}
+            {m.home_hero_secondaryCta()}
           </Link>
         </div>
       </div>
@@ -56,23 +41,23 @@ export function HeroSection() {
 
         <div className='grid min-h-112 grid-cols-[minmax(13rem,0.9fr)_minmax(22rem,2.15fr)_minmax(15rem,1fr)] gap-1 p-2'>
           <MacroPanel macros={macros} />
-          <StepTree steps={steps} />
+          <StepTree steps={[getAutoCraftingStep()]} />
           <PropertiesPanel
-            title={t('home.mockup.properties.title')}
-            skipLabel={t('home.mockup.properties.skip')}
-            noteLabel={t('home.mockup.properties.note')}
-            notePlaceholder={t('home.mockup.properties.notePlaceholder')}
-            templateLabel={t('home.mockup.properties.template')}
+            title={m.home_mockup_properties_title()}
+            skipLabel={m.home_mockup_properties_skip()}
+            noteLabel={m.home_mockup_properties_note()}
+            notePlaceholder={m.home_mockup_properties_notePlaceholder()}
+            templateLabel={m.home_mockup_properties_template()}
             templateSrc='/images/remaku-app-preview-template.png'
-            templateAlt={t('home.mockup.properties.templateAlt')}
-            templateName={t('home.mockup.properties.templateName')}
-            matchModeLabel={t('home.mockup.properties.matchMode')}
-            matchMode={t('home.mockup.properties.matchModeValue')}
-            captureScreenLabel={t('home.mockup.properties.captureScreen')}
+            templateAlt={m.home_mockup_properties_templateAlt()}
+            templateName={m.home_mockup_properties_templateName()}
+            matchModeLabel={m.home_mockup_properties_matchMode()}
+            matchMode={m.home_mockup_properties_matchModeValue()}
+            captureScreenLabel={m.home_mockup_properties_captureScreen()}
           />
         </div>
 
-        <div className='px-4 pt-1 pb-3 text-sm'>{t('home.mockup.status')}</div>
+        <div className='px-4 pt-1 pb-3 text-sm'>{m.home_mockup_status()}</div>
       </Shell>
       <HeroFlutedGlass className='absolute inset-0 -z-10 size-full' />
     </section>
