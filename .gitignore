@@ -22,3 +22,6 @@ src/env.ts
 
 # Fumadocs
 .source/
+
+# Paraglide
+project.inlang/cache
