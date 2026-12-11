@@ -5,18 +5,14 @@ icon: RefreshCw
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-![Remaku Auto Update](/images/docs/auto-update/auto-update.png)
+The update flow below describes installed Rust builds. It does not mean that a public Rust installer is available yet.
 
-Remaku automatically checks for new versions when it starts, so you're always up to date without lifting a finger.
+## Choose a release channel
 
-### How It Works
+In **Settings → Updates**, **Stable** follows official releases; **Beta** also includes prereleases. With automatic checks enabled, an installed build checks at startup and hourly while it is open. **Help → Check for updates** works even if automatic checks are off.
 
-When a new version is available, a friendly dialog appears showing you what's new. You have three choices:
+![Updates settings show the automatic check and release channel.](/images/docs/auto-update/auto-update.png)
 
-- **Install Now** — Downloads and installs the update automatically. Remaku will close, update itself, and reopen with the latest version.
-- **Later** — Dismisses the dialog. You'll be reminded again the next time you start Remaku.
-- **Skip This Version** — Tells Remaku not to notify you about this specific version again.
+## Apply an update
 
-The entire update process happens silently in the background — no wizards, no prompts, just a brief moment and you're back to work.
-
-You can also manually check for updates anytime from the **Help** menu.
+The update dialog shows release notes and download progress. A downloaded update can apply on normal exit. If you are ready, choose **Restart to update** while Remaku is idle. Remaku finishes its normal save checks before restarting.

@@ -1,0 +1,11 @@
+{
+  "title": "變數與剪貼簿",
+  "pages": [
+    "set-variable",
+    "calculate-integer",
+    "build-text",
+    "store-comparison-result",
+    "read-clipboard-text",
+    "write-clipboard-text"
+  ]
+}

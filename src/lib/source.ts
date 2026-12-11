@@ -4,15 +4,22 @@ import { pageSchema } from 'fumadocs-core/source/schema'
 import { defineDocs } from 'fumadocs-mdx/macro'
 import * as z from 'zod'
 
+import { isLocale, localizeHref } from '@/paraglide/runtime'
+
 import { i18n } from './i18n'
 import { SITE } from './site'
 
-export const docs = defineDocs({
+const docs = defineDocs({
   dir: 'content/docs',
   docs: {
     compiler: 'satteri',
     async: true,
     lastModified: true,
+    satteriOptions: {
+      remarkImageOptions: {
+        useImport: false,
+      },
+    },
     postprocess: {
       includeProcessedMarkdown: true,
     },
@@ -22,6 +29,8 @@ export const docs = defineDocs({
     }),
   },
 })
+
+export const docsClient = docs.client()
 
 export const source = loader({
   baseUrl: SITE.docsRoute,
@@ -33,12 +42,16 @@ export const source = loader({
 export function getPageMarkdownUrl(page: (typeof source)['$inferPage']) {
   return {
     segments: page.slugs,
-    url: `${page.url}.md`,
+    url: isLocale(page.locale) ? localizeHref(`${page.url}.md`, { locale: page.locale }) : `${page.url}.md`,
   }
 }
 
 export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
+  renderUrl: ({ url }, { lang }) => (url.startsWith('/') && isLocale(lang) ? localizeHref(url, { locale: lang }) : url),
+  renderPage: async (page) => {
+    const url = isLocale(page.locale) ? localizeHref(page.url, { locale: page.locale }) : page.url
+    return `# ${page.data.title} (${url})
 
-${await page.data.getText('processed')}`,
+${await page.data.getText('processed')}`
+  },
 })

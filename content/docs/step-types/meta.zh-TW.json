@@ -1,0 +1,5 @@
+{
+  "title": "步驟類型",
+  "icon": "ListTree",
+  "pages": ["(keyboard-mouse)", "(windows)", "(timing-vision)", "(variables)", "(branches)", "(loops-subflows)"]
+}

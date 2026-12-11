@@ -5,44 +5,20 @@ icon: Sparkles
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-### Build Macros Visually
+![The Remaku editor shows the macro library, step tree, and property inspector.](/images/docs/getting-started/editor-overview.png)
 
-- **No coding needed** — compose actions from 15 step types in a point-and-click editor.
-- **Record mode** — capture your keyboard and mouse actions live and insert them directly as steps.
-- **Step notes** — add inline notes to document what each step does.
-- **Macro variables** — define reusable variables for step properties so you can change a value once and update every step that uses it.
+## Record and edit
 
-### Image Recognition
+Record the desktop or a single window, then edit the resulting steps. The library organizes macros into folders and favorites. The editor keeps a searchable step tree, a property inspector, and dedicated tabs for variables and templates.
 
-- **Template matching** — capture any part of the screen as a reference image and let Remaku find it at runtime.
-- **Six image step types** — wait for images, branch on conditions, click image centers, and more.
-- **Number recognition** — capture a screen area containing a number and branch, wait, or repeat based on the value.
-- **Adjustable confidence** — set how closely the screen must match before acting (0–100%).
-- **Gaming mode** — templates automatically scale when game resolutions change.
+## Choose how to find a target
 
-### Keyboard & Mouse Automation
+Use coordinates, scope steps to a named window, match a captured image or sampled color, read a screen region with OCR, or activate a named native control when the target exposes one.
 
-- **Key presses** — send individual keys, modifier combos, or hold keys for a set duration.
-- **Text input** — type Unicode text with configurable speed.
-- **Mouse actions** — click, move, and scroll at screen coordinates or image centers.
-- **Global hotkeys** — assign an independent hotkey to each macro for one-key activation.
+## Build a repeatable workflow
 
-### Smart Window Management
+Combine [step types](/docs/step-types) with [typed variables](/docs/variables), conditions, loops, CSV rows, and reusable subflows. Use run history and breakpoints to see what a macro actually did.
 
-- **Background input** — send keystrokes and clicks directly to your target window without stealing focus.
-- **Prevent focus loss** — keep games from detecting that you clicked away, so they won't pause.
-- **Auto re-find** — if the target window closes and reopens, Remaku locates it again automatically.
-- **Multi-display aware** — overlays and selectors appear on the correct monitor.
+## Share or back up your work
 
-### Editor Power Tools
-
-- **Undo / redo** — track up to 50 changes with step-level descriptions.
-- **Cut, copy, paste** — move steps between macros, including their template images.
-- **Tree view** — nested steps and branches (Then/Else, Repeat, Grid) displayed with expand/collapse.
-- **Skip toggle** — temporarily disable a step without deleting it.
-
-### Sharing & Updates
-
-- **Export as ZIP** — share macros with friends, templates included.
-- **Auto update** — Remaku checks for new versions on startup and installs them silently.
-- **Open source** — fully transparent, auditable, and community-driven.
+Export a macro ZIP with its referenced PNGs, or export a library backup to keep local settings and retained macro data. See [File Locations](/docs/file-locations) for the distinction.

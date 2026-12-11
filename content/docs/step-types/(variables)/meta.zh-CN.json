@@ -1,0 +1,11 @@
+{
+  "title": "变量与剪贴板",
+  "pages": [
+    "set-variable",
+    "calculate-integer",
+    "build-text",
+    "store-comparison-result",
+    "read-clipboard-text",
+    "write-clipboard-text"
+  ]
+}

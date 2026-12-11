@@ -20,7 +20,7 @@ import { createJsonLdTechArticle } from '@/lib/json-ld'
 import { baseOptions } from '@/lib/layout.shared'
 import { createSeoHead } from '@/lib/seo'
 import { SITE } from '@/lib/site'
-import { docs, getPageMarkdownUrl, source } from '@/lib/source'
+import { docsClient, getPageMarkdownUrl, source } from '@/lib/source'
 import { nav_documentation } from '@/paraglide/messages'
 import { getLocale } from '@/paraglide/runtime'
 
@@ -40,27 +40,23 @@ const loader = createServerFn({ method: 'GET' })
       publishedAt: page.data.publishedAt,
       updatedAt: page.data.lastModified,
       markdownUrl: getPageMarkdownUrl(page).url,
+      full: page.data.full,
       pageTree: await source.serializePageTree(source.getPageTree(data.locale)),
     }
   })
 
-type ContentProps = {
-  path: string
-  markdownUrl: string
-}
-
-function Content(props: ContentProps) {
-  const { path, markdownUrl } = props
-  const page = docs.getPage(path)
+function Content() {
+  const { path, markdownUrl, title, description, full } = Route.useLoaderData()
+  const page = docsClient.getPage(path)
   if (!page) throw new Error(`Unknown page: ${path}`)
 
   const { toc } = use(page.load())
   const MDX = page.body
 
   return (
-    <DocsPage toc={toc} full={page.full}>
-      <DocsTitle>{page.title}</DocsTitle>
-      <DocsDescription className='mb-0'>{page.description}</DocsDescription>
+    <DocsPage toc={toc} full={full}>
+      <DocsTitle>{title}</DocsTitle>
+      <DocsDescription className='mb-0'>{description}</DocsDescription>
       <div className='flex flex-row items-center gap-2 border-b pb-6'>
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
@@ -68,7 +64,7 @@ function Content(props: ContentProps) {
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${path}`}
         />
       </div>
-      <DocsBody>
+      <DocsBody className='[&_img[src^="/images/docs/"]]:rounded-xl'>
         <MDX components={getMDXComponents()} />
       </DocsBody>
     </DocsPage>
@@ -84,7 +80,7 @@ export const Route = createFileRoute('/docs/$')({
         slugs: params._splat?.split('/') ?? [],
       },
     })
-    const page = docs.getPage(data.path)
+    const page = docsClient.getPage(data.path)
 
     if (!page) throw notFound()
 
@@ -120,12 +116,12 @@ export const Route = createFileRoute('/docs/$')({
 })
 
 function RouteComponent() {
-  const { path, markdownUrl, locale, pageTree } = useFumadocsLoader(Route.useLoaderData())
+  const { locale, pageTree } = useFumadocsLoader(Route.useLoaderData())
 
   return (
     <DocsLayout tree={pageTree} {...baseOptions(locale)}>
       <Suspense>
-        <Content path={path} markdownUrl={markdownUrl} />
+        <Content />
       </Suspense>
     </DocsLayout>
   )

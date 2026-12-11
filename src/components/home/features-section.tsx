@@ -1,6 +1,6 @@
-import { ImageRecognitionSection } from '@/components/home/features-image-recognition-section'
-import { MacroRecorderSection } from '@/components/home/features-macro-recorder-section'
-import { VisualEditorSection } from '@/components/home/features-visual-editor-section'
+import { ImageRecognitionSection } from '@/components/home/image-recognition-section'
+import { MacroRecorderSection } from '@/components/home/macro-recorder-section'
+import { VisualEditorSection } from '@/components/home/visual-editor-section'
 import { m } from '@/paraglide/messages'
 
 export function FeaturesSection() {

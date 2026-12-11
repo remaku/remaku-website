@@ -5,21 +5,21 @@ icon: Folder
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-import { File, Folder, Files } from 'fumadocs-ui/components/files'
+## 打开宏文件夹
 
-所有宏、模板与设置文件都保存在 `Documents\remaku\`。
+从文件菜单打开宏文件夹。Rust 版将用户数据保存在 `%APPDATA%\Remaku`，与安装程序所在的 `%LOCALAPPDATA%\Remaku` 分开。
 
-<Files>
-  <File name='config.json' />
-  <Folder name='macros' defaultOpen>
-    <File name='&lt;宏_id&gt;.json' />
-  </Folder>
-  <Folder name='templates' defaultOpen>
-    <Folder name='&lt;宏名称&gt;' defaultOpen>
-      <File name='&lt;模板_id&gt;.png' />
-    </Folder>
-  </Folder>
-  <Folder name='logs' defaultOpen>
-    <File name='remaku.log' />
-  </Folder>
-</Files>
+![文件菜单包含打开宏文件夹与宏库备份操作。](/images/docs/file-locations/file-locations.zh-CN.png)
+
+| 数据目录下的路径            | 内容                         |
+| --------------------------- | ---------------------------- |
+| `settings.json`             | 偏好设置、宏库分类与本地绑定 |
+| `macros/<id>/macro.json`    | 当前宏文件                   |
+| `macros/<id>/previous.json` | 已保存的上一版本（如有）     |
+| `macros/<id>/assets/`       | 模板 PNG                     |
+| `trash/`                    | 移到回收站的宏               |
+| `logs/`                     | 运行日志与保留的运行历史     |
+
+## 分享或备份
+
+宏 ZIP 可分享单个 Rust 格式宏与引用的 PNG。宏库备份则包含保留的版本、回收站和本地偏好设置。如果包含截取的图片或个人数据，请将备份保存在私有位置。

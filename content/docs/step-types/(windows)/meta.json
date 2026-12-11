@@ -1,0 +1,12 @@
+{
+  "title": "Applications and windows",
+  "pages": [
+    "launch-application",
+    "in-window",
+    "activate-native-control",
+    "activate-window",
+    "minimize-window",
+    "restore-window",
+    "resize-window"
+  ]
+}

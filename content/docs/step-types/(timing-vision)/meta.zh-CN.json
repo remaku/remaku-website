@@ -1,0 +1,4 @@
+{
+  "title": "等待、图像与 OCR",
+  "pages": ["delay", "wait-image", "wait-for-color", "wait-number", "hold-key-until-gone", "read-text"]
+}

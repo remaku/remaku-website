@@ -1,0 +1,9 @@
+---
+title: 'Activate native control'
+description: 'Activate a unique Windows UI Automation control by role and accessible name.'
+publishedAt: '2026-06-18T09:33:00Z'
+---
+
+![Activate native control identifies Start signal by its button role and accessible name.](/images/docs/window-management/invoke-control.png)
+
+Add the step inside an **In window** block, choose the control's role and accessible name, and preview the selection. If nothing matches, verify that the app exposes that control through Windows UI Automation. If several match, refine the name or use a more specific window. Remaku will not activate a different control when the selected control fails.

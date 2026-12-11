@@ -1,0 +1,11 @@
+{
+  "title": "Variables and clipboard",
+  "pages": [
+    "set-variable",
+    "calculate-integer",
+    "build-text",
+    "store-comparison-result",
+    "read-clipboard-text",
+    "write-clipboard-text"
+  ]
+}

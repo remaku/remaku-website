@@ -6,5 +6,5 @@ const defaultLocale = 'en' as const
 export const i18n = defineI18n({
   defaultLanguage: defaultLocale,
   languages: [...locales],
-  hideLocale: 'default-locale',
+  hideLocale: 'always',
 })

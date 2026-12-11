@@ -1,0 +1,12 @@
+{
+  "title": "應用程式與視窗",
+  "pages": [
+    "launch-application",
+    "in-window",
+    "activate-native-control",
+    "activate-window",
+    "minimize-window",
+    "restore-window",
+    "resize-window"
+  ]
+}
