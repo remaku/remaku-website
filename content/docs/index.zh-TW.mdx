@@ -5,24 +5,20 @@ icon: Download
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-Remaku 是開源、視覺化、以圖像辨識為核心的 Windows 桌面巨集工具。你可以用截圖、鍵盤輸入、滑鼠動作、等待、迴圈與分支建立自動化流程，不需要寫程式。
+Remaku 是 Windows 上的視覺化巨集錄製與播放工具。本文件介紹尚未公開發布的 **Rust 重寫版**。
 
-## 下載
+## 試用開發版本
 
-從 GitHub Releases 下載最新版安裝程式：[下載最新版](https://github.com/remaku/remaku/releases/latest/download/Remaku_Setup.exe)
+Rust 版尚未提供公開安裝程式。如要從原始碼執行，請依照[參與開發](/docs/contributing)的 Windows 設定步驟操作。
 
-你也可以前往 [GitHub](https://github.com/remaku/remaku)。
+## 錄製並播放第一個巨集
 
-## 安裝注意事項
+1. 在說明選單中開啟起始任務，選擇錄製桌面工作。
+2. 命名巨集並選擇練習視窗。你可以在文字欄輸入、拖曳物件，或點擊圖案增加計數。
+3. 錄製視窗操作，完成後按停止，把錄製結果插入巨集。
+4. 重設練習資料，回到 Remaku 播放巨集，確認練習視窗重現相同操作。
 
-首次執行時，Windows SmartScreen 可能會顯示「Windows 已保護您的電腦」警告，點擊「其他資訊」→「仍要執行」即可正常執行。
+![起始任務可選擇錄製、對圖像作出反應或執行分享的巨集。](/images/docs/getting-started/first-task.zh-TW.png)
+![編輯器顯示巨集庫、含迴圈與分支的步驟樹，以及屬性面板。](/images/docs/getting-started/editor-overview.zh-TW.png)
 
-這個警告無害，原因是程式沒有經過程式碼簽章。本專案是開源軟體，程式碼簽章憑證每年需要 $200 美元以上，因此目前沒有簽章。
-
-## 基本流程
-
-1. 建立巨集。
-2. 擷取或選擇模板圖片。
-3. 新增按鍵、滑鼠動作、等待圖片、分支與迴圈等步驟。
-4. 設定目標視窗與可選的熱鍵。
-5. 執行巨集，透過狀態列或浮窗查看進度。
+接著閱讀[步驟編輯](/docs/step-editing)、[視窗管理](/docs/window-management)或[圖像辨識](/docs/image-recognition)。

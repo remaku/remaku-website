@@ -1,0 +1,5 @@
+{
+  "title": "Step Types",
+  "icon": "ListTree",
+  "pages": ["(keyboard-mouse)", "(windows)", "(timing-vision)", "(variables)", "(branches)", "(loops-subflows)"]
+}

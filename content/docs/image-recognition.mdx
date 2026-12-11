@@ -5,43 +5,26 @@ icon: Image
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-![Remaku Image Recognition](/images/docs/image-recognition/image-recognition.png)
+## Capture and test a template
 
-Remaku watches your screen and looks for images you've captured, so your macros can react to what's happening on screen in real time.
+Open **Templates** and capture an area from a screen or a window's client area, or import a PNG. Use a small region with recognizable details that are unlikely to change. Select the template in an image step. Choose **Test target** from the step menu to see the qualified matches and the intended pointer position without sending any input.
 
-### How It Works
+![The target preview outlines the orange marker and marks its center.](/images/docs/image-recognition/image-recognition.png)
 
-1. **Capture a template** — Snapshot a small part of the screen (a button, icon, or UI element) to use as a reference image.
-2. **Add an image step** — Insert a step that waits for, reacts to, or clicks on that image.
-3. **Run your macro** — Remaku continuously scans the screen and acts when it finds a match.
+Waits and conditions can succeed when a qualifying match is present. An image click or move needs a unique match; Remaku stops instead of choosing between several possible positions. Use a tighter search area or a more distinctive template if this happens.
 
-### Image Step Types
+## Tune the template
 
-| Step                  | What it does                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| Wait Image            | Pause the macro until the image appears on screen.                      |
-| If Image              | Check if an image is visible and branch accordingly.                    |
-| If Any Image          | Scan for multiple images and take the first one that matches.           |
-| Hold Key Until Gone   | Hold a key down while the image is visible, release when it disappears. |
-| Click at Image Center | Find an image and click at its center.                                  |
-| Move to Image Center  | Move the mouse to the center of a found image.                          |
+Set the minimum score and the grayscale or color mode on the template. A higher score requires a closer match. New templates default to 0.95 unless you change the capture setting. Use **Scale with window** for a template captured against a reference client size, and run it inside an **In window** block. Search area and timeout settings belong to the step.
 
-### Adjusting Accuracy
+![Template properties show a thumbnail, color mode, and the minimum score.](/images/docs/image-recognition/template-properties.png)
 
-Each image step has a **similarity** setting (0–100%). A higher value means Remaku requires a closer match before acting. The default of 85% works well for most cases. Lower it if your template changes slightly between runs, or raise it if you need a very precise match.
+## Match a color or read a region
 
-### Gaming Mode
+- **Wait for color** checks one sampled pixel. Adjust the per-channel RGB tolerance if the color varies slightly.
+- **Read text** reads one line into a text variable. Keep the selected area close to the label.
+- **Wait number**, number conditions, and number loops recognize digits. Use **Test number condition** to check the crop, reading, and stable-read count before playback.
 
-When Gaming Mode is on, Remaku automatically scales templates to match your current screen resolution. This is essential for games where resolutions change. Turn it off for desktop apps where the window size stays the same.
-
-### Color Matching
-
-By default, Remaku matches templates in **grayscale** — fast and works well when shapes are distinct. Switch to **color** mode when color is the key difference between similar-looking elements.
-
-### Managing Templates
-
-- **Capture** a screen region with the fullscreen selector.
-- **Pick** an existing PNG from your files.
-- **Preview** templates in the properties panel.
-- **Rename** or **delete** templates anytime.
-- Templates are stored with your macro and included when you export.
+![A Wait for color step tests #2E8B57 with zero tolerance and an eight-second timeout.](/images/docs/image-recognition/wait-for-color.png)
+![The region picker selects the READY text on the practice board.](/images/docs/step-types/ocr-region.png)
+![The number test recognizes 12 from a cropped counter.](/images/docs/step-types/number-preview.png)

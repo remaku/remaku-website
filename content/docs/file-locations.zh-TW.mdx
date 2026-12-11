@@ -5,21 +5,21 @@ icon: Folder
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-import { File, Folder, Files } from 'fumadocs-ui/components/files'
+## 開啟巨集資料夾
 
-所有巨集、模板與設定檔都儲存在 `Documents\remaku\`。
+從檔案選單開啟巨集資料夾。Rust 版將使用者資料儲存在 `%APPDATA%\Remaku`，與安裝程式所在的 `%LOCALAPPDATA%\Remaku` 分開。
 
-<Files>
-  <File name='config.json' />
-  <Folder name='macros' defaultOpen>
-    <File name='&lt;巨集_id&gt;.json' />
-  </Folder>
-  <Folder name='templates' defaultOpen>
-    <Folder name='&lt;巨集名稱&gt;' defaultOpen>
-      <File name='&lt;模板_id&gt;.png' />
-    </Folder>
-  </Folder>
-  <Folder name='logs' defaultOpen>
-    <File name='remaku.log' />
-  </Folder>
-</Files>
+![檔案選單包含開啟巨集資料夾與巨集庫備份操作。](/images/docs/file-locations/file-locations.zh-TW.png)
+
+| 資料目錄下的路徑            | 內容                           |
+| --------------------------- | ------------------------------ |
+| `settings.json`             | 偏好設定、巨集庫分類與本機綁定 |
+| `macros/<id>/macro.json`    | 目前的巨集文件                 |
+| `macros/<id>/previous.json` | 已儲存的前一版本（若有）       |
+| `macros/<id>/assets/`       | 樣板 PNG                       |
+| `trash/`                    | 移至垃圾桶的巨集               |
+| `logs/`                     | 執行日誌與保留的執行歷史       |
+
+## 分享或備份
+
+巨集 ZIP 可分享單個 Rust 格式巨集與引用的 PNG。巨集庫備份則包含保留的版本、垃圾桶和本機偏好設定。若包含擷取的圖片或個人資料，請將備份留在私人位置。

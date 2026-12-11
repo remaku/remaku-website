@@ -5,29 +5,27 @@ icon: MousePointerClick
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-![Remaku Step Editing](/images/docs/step-editing/step-editing.png)
+The editor has a macro library, a step tree, and a property inspector. Use the **Steps**, **Variables**, and **Templates** tabs to work on the same macro.
 
-Remaku provides a full step editor with 12 step types, rich property panels, and keyboard-driven workflow so you can build macros quickly. See [Step Types](/docs/step-types) for the complete list.
+## Add, move, and edit steps
 
-### Adding & Organizing
+Use **Add step** or Ctrl+Shift+N to open the picker. The orange line marks the insertion point. Select a step to insert after it, or use the plus button on a block or branch to insert inside it.
 
-- **Add** steps from the toolbar **Add** button or `Ctrl+Shift+N`. New steps are inserted after the currently selected step, or inside a container if a Repeat block or branch is selected.
-- **Move** steps with **Alt+Up** and **Alt+Down**. Steps can move within their list, into and out of containers, and between branches.
-- **Wrap in Repeat** to group selected steps into a loop.
-- **Right-click** any step for quick access to cut, copy, paste, duplicate, delete, and wrap.
+![The Add step picker lists step categories above the selected insertion point.](/images/docs/step-editing/add-step.png)
 
-### Editing Properties
+Select a row to open its properties. Use Ctrl-click to select separate rows, Shift-click to select a visible range, and Alt+Up or Alt+Down to move the active step. The step menu includes duplicate, delete, and wrap-in-repeat actions. Disable a step to skip it without deleting it.
 
-Select a step to edit its details in the right panel. Each step type shows its own property editor — key bindings, durations, template selectors, thresholds, grid settings, and more. All steps also have a **skip** toggle and an optional **note** field.
+![The context menu on a selected step offers editing and organization actions.](/images/docs/step-editing/step-editing.png)
 
-### Clipboard & History
+## Record desktop or window input
 
-- **Cut** (`Ctrl+X`), **Copy** (`Ctrl+C`), and **Paste** (`Ctrl+V`) steps between macros. Template images are included automatically.
-- **Duplicate** (`Ctrl+D`) creates a copy of the selected steps right after the originals.
-- **Delete** (`Del`) removes selected steps and cleans up unused templates.
-- **Undo** (`Ctrl+Z`) and **Redo** (`Ctrl+Y`) track up to 50 changes with step-level descriptions.
-- **Skip** individual steps without deleting them — useful for testing or temporarily disabling.
+Choose **Record** and select desktop or window recording. Window recording stores client-area coordinates and inserts steps inside an **In window** block. Stop inserts the recording as a single edit you can undo; Cancel leaves the macro unchanged. Avoid entering sensitive text while recording: recorded input is saved locally as part of the macro.
 
-### Recording
+![The recorder lets you pick a window and keyboard capture mode.](/images/docs/step-editing/recording-setup.png)
+![A recorded key gesture lists two keys' press and release events in order.](/images/docs/step-editing/recorded-gesture.png)
 
-Press **Record** to capture your actions live. Recorded steps are inserted into the current macro at the selected position. Editing is locked while a macro is running or recording.
+## Inspect a run
+
+Use **View → Run history** to inspect the outcome and the branches taken. Choose **Inspect decision** to see why a branch ran, or **Go to step** to find the step in the editor. Add a breakpoint from a step's context menu to pause before executing it.
+
+![Run history shows a completed run and its chosen branch.](/images/docs/step-editing/run-history.png)

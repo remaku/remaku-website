@@ -1,0 +1,4 @@
+{
+  "title": "Timing, images, and OCR",
+  "pages": ["delay", "wait-image", "wait-for-color", "wait-number", "hold-key-until-gone", "read-text"]
+}

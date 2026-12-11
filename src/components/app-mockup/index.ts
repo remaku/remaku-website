@@ -1,8 +1,0 @@
-export { KeystrokeDisplay } from './keystroke-display'
-export type { Macro } from './macro-panel'
-export { MacroPanel } from './macro-panel'
-export { PropertiesPanel } from './properties-panel'
-export { Shell } from './shell'
-export type { Step } from './step-tree'
-export { StepTree } from './step-tree'
-export { Toolbar } from './toolbar'

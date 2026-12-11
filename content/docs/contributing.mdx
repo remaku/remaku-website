@@ -5,119 +5,29 @@ icon: GitPullRequest
 publishedAt: '2026-06-22T00:00:00Z'
 ---
 
-Remaku is open source under AGPL-3.0. Contributions are welcome.
+![The About Remaku dialog shows the installed app version.](/images/docs/contributing/about.png)
 
-## Prerequisites
+The [Rust project](https://github.com/remaku/remaku-rs) is licensed under AGPL-3.0-or-later.
 
-- Python 3.12
-- [uv](https://docs.astral.sh/uv/) for package management
-- [nodemon](https://nodemon.io/) (optional, for hot-reload during development)
+## Requirements
 
-## Project Structure
+- Windows 10 version 1903 or newer, or Windows 11, on x64.
+- Rustup with the x86_64-pc-windows-msvc host. The repository pins the Rust version.
+- Visual Studio Build Tools with **Desktop development with C++** and a Windows SDK containing `fxc.exe`.
+- PowerShell 7 and `just`. For `just dev`, install Watchexec with `cargo install --locked watchexec-cli`.
 
-```
-remaku/
-  main.py                         # Entry point
-  paths.py                        # File path utilities
-  theme.py                        # Theme management
-  version.py                      # Version info (read from pyproject.toml)
-  controllers/
-    home_controller.py            # Main editor controller
-    main_controller.py            # Application-level controller
-    macro_explorer_controller.py  # Macro Explorer logic
-    settings_controller.py        # Settings page controller
-  core/
-    capture.py                    # Screen capture (BetterCam / DXGI)
-    dialogs.py                    # Native dialog helpers
-    display.py                    # Display and monitor utilities
-    event_bus.py                  # Application-wide event system
-    i18n.py                       # Internationalization
-    keymap.py                     # Virtual key code mapping
-    keys.py                       # Keyboard input simulation (pydirectinput)
-    vision.py                     # OpenCV template matching
-    window.py                     # Windows window management
-  models/
-    config_model.py               # Configuration data model
-    macro_model.py                # Macro data model
-    pack_model.py                 # Macro pack catalog model
-    step_dict.py                  # Step serialization / deserialization
-    step_node.py                  # Step tree node model
-    step_tree.py                  # Step tree manager
-  resources/
-    icon.py                       # SVG icon engine (Lucide)
-    resources.qrc                 # Qt resource file
-    icons/                        # SVG icon files
-    images/                       # Image assets
-    locales/                      # Qt translation files (.ts / .qm)
-  services/
-    clipboard_service.py          # Clipboard operations
-    engine.py                     # JSON macro parsing and execution
-    hotkey_service.py             # Global hotkey registration
-    macro_import_service.py       # Macro import / export (ZIP)
-    macro_recorder.py             # Keyboard and mouse recording
-    macro_runner.py               # Macro execution runner
-    migration.py                  # Legacy data migration
-    pack_service.py               # Pack catalog management
-    template_service.py           # Template file management
-    updater.py                    # Auto-update
-  views/
-    home_view.py                  # Main editor view
-    main_window.py                # Main application window
-    macro_explorer_view.py         # Macro Explorer UI
-    region_selector.py            # Screen region selection
-    settings_view.py              # Settings page UI
-    components/                   # Reusable UI components
-```
-
-## Getting Started
+## Build and check
 
 ```powershell
-just setup        # Create venv and install dependencies
-just dev          # Run with hot-reload (requires nodemon)
+just setup
+cargo run --locked
+just check-all
 ```
 
-Run `just` to see all available recipes.
+Use `just dev` for a development watcher and `just` to list the available tasks. Image matching needs a compatible GPU and current drivers; ordinary tests do not require a GPU. The [project README](https://github.com/remaku/remaku-rs#readme) has packaging, native verification, and practice-scene instructions.
 
-## Development Commands
+## Project layout
 
-| Command             | Description                             |
-| ------------------- | --------------------------------------- |
-| `just setup`        | Create venv and install deps            |
-| `just sync`         | Sync dependencies                       |
-| `just dev`          | Run with hot-reload                     |
-| `just test`         | Run tests with coverage                 |
-| `just lint`         | Run ruff linter                         |
-| `just format`       | Run ruff formatter                      |
-| `just format-check` | Check formatting                        |
-| `just typecheck`    | Run pyright type checker                |
-| `just check-all`    | Run lint, format-check, typecheck, test |
-| `just translate`    | Update and compile translation files    |
-| `just build`        | Build the installer                     |
-| `just clean`        | Remove all build artifacts              |
-
-## Code Style
-
-- Do not use `_` prefix for naming functions or variables.
-- Add a blank line before and after block statements (`if`, `for`, `while`). Do not add one before `elif`/`else`.
-
-## i18n
-
-Wrap user-visible strings in `self.tr()` or `QCoreApplication.translate()`. Run `just translate` to update and compile `.ts` / `.qm` files.
-
-## Testing
-
-Run all tests:
-
-```bash
-just test
-```
-
-Run a single test file:
-
-```bash
-uv run pytest tests/path/to/test_file.py
-```
-
-## Before Submitting
-
-Run `just check-all` and ensure everything passes before opening a pull request.
+- `src/models`, `src/runner`, and `src/store` define macro data, execution, and storage.
+- `src/ui` contains the GPUI workspace; `locales` contains app translations.
+- `tests` contains integration tests. `tools/docs` captures the documentation screenshots.

@@ -1,16 +1,48 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ChevronDownIcon, LayersIcon, RepeatIcon } from 'lucide-react'
+import {
+  ChevronDownIcon,
+  ClockIcon,
+  ImageIcon,
+  KeyboardIcon,
+  LayersIcon,
+  MousePointerClickIcon,
+  RepeatIcon,
+} from 'lucide-react'
 import { googleFonts } from 'takumi-js/helpers'
 import { ImageResponse } from 'takumi-js/response'
 
-import { getAutoCraftingStep } from '@/components/app-mockup/auto-crafting'
-import { createStepDescription } from '@/components/app-mockup/describe-step'
-import { stepIcons } from '@/components/app-mockup/step-tree'
 import { Logo } from '@/components/logo'
 import { FALLBACK_FONT_BY_LOCALE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, OG_PRIMARY_COLOR } from '@/lib/og'
 import { SITE } from '@/lib/site'
 import { m } from '@/paraglide/messages'
 import { getLocale } from '@/paraglide/runtime'
+
+const demoByLocale = {
+  en: {
+    title: 'Auto Crafting',
+    repeat: 'Repeat 64 times',
+    waitForImage: 'Wait for Crafting Ready',
+    click: 'Left click at (150, 2032)',
+    delay: 'Wait 500 ms',
+    key: 'Press E',
+  },
+  'zh-TW': {
+    title: '自動製作',
+    repeat: '重複 64 次',
+    waitForImage: '等待 製作就緒',
+    click: '左鍵點擊 (150, 2032)',
+    delay: '等待 500 毫秒',
+    key: '按下 E',
+  },
+  'zh-CN': {
+    title: '自动制作',
+    repeat: '重复 64 次',
+    waitForImage: '等待 制作就绪',
+    click: '左键点击 (150, 2032)',
+    delay: '等待 500 毫秒',
+    key: '按下 E',
+  },
+}
 
 export const Route = createFileRoute('/og/image.webp')({
   server: {
@@ -19,8 +51,13 @@ export const Route = createFileRoute('/og/image.webp')({
         const { default: background } = await import('../../../public/images/remaku-hero-dark.png?inline')
         const locale = getLocale()
         const fallbackFont = FALLBACK_FONT_BY_LOCALE[locale]
-        const macro = getAutoCraftingStep()
-        const describeStep = createStepDescription()
+        const demo = demoByLocale[locale]
+        const steps = [
+          { icon: ImageIcon, label: demo.waitForImage, active: true },
+          { icon: MousePointerClickIcon, label: demo.click },
+          { icon: ClockIcon, label: demo.delay },
+          { icon: KeyboardIcon, label: demo.key },
+        ]
 
         return new ImageResponse(
           <div
@@ -108,7 +145,7 @@ export const Route = createFileRoute('/og/image.webp')({
                 }}
               >
                 <LayersIcon size={22} color={OG_PRIMARY_COLOR} />
-                {m.home_mockup_macros_autoCrafting()}
+                {demo.title}
               </div>
               <div
                 style={{
@@ -123,7 +160,7 @@ export const Route = createFileRoute('/og/image.webp')({
               >
                 <ChevronDownIcon size={16} />
                 <RepeatIcon size={24} />
-                {describeStep(macro)}
+                {demo.repeat}
               </div>
               <div
                 style={{
@@ -133,34 +170,31 @@ export const Route = createFileRoute('/og/image.webp')({
                   paddingLeft: 20,
                 }}
               >
-                {macro.steps.map((step) => {
-                  const Icon = stepIcons[step.type]
-                  return (
-                    <div
-                      key={step.type}
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        gap: 14,
-                        height: 60,
-                        fontSize: 22,
-                        paddingLeft: 17,
-                        color: '#e5e1de',
-                        ...(step.active && {
-                          borderLeft: `4px solid ${OG_PRIMARY_COLOR}`,
-                          borderRadius: 4,
-                          paddingLeft: 13,
-                          color: '#fff1e6',
-                          background: '#623b2b',
-                        }),
-                      }}
-                    >
-                      <Icon size={24} color={step.active ? '#ffac78' : '#bcb7b3'} />
-                      {describeStep(step)}
-                    </div>
-                  )
-                })}
+                {steps.map(({ icon: Icon, label, active }) => (
+                  <div
+                    key={label}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 14,
+                      height: 60,
+                      fontSize: 22,
+                      paddingLeft: 17,
+                      color: '#e5e1de',
+                      ...(active && {
+                        borderLeft: `4px solid ${OG_PRIMARY_COLOR}`,
+                        borderRadius: 4,
+                        paddingLeft: 13,
+                        color: '#fff1e6',
+                        background: '#623b2b',
+                      }),
+                    }}
+                  >
+                    <Icon size={24} color={active ? '#ffac78' : '#bcb7b3'} />
+                    {label}
+                  </div>
+                ))}
               </div>
             </div>
           </div>,

@@ -1,6 +1,7 @@
 codegen
 doublestar
 dxgi
+gpui
 grayscale
 keymap
 keypresses
@@ -8,5 +9,11 @@ lightningcss
 linecap
 linejoin
 llms
+localappdata
+msvc
 pyproject
+rustup
+subflow
+subflows
 venv
+watchexec

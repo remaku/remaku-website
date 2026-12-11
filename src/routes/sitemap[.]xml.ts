@@ -8,7 +8,7 @@ import { EnumChangefreq, ErrorLevel, SitemapStream, streamToPromise } from 'site
 import { ENV } from '@/env'
 import { getLocalizedUrl } from '@/lib/seo'
 import { source } from '@/lib/source'
-import { locales } from '@/paraglide/runtime'
+import { locales, localizeUrl } from '@/paraglide/runtime'
 
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
@@ -32,14 +32,14 @@ export const Route = createFileRoute('/sitemap.xml')({
               priority: 0.8,
             },
           ]),
-          ...locales
-            .flatMap((lang) => source.getPages(lang))
-            .map((page) => ({
-              url: new URL(page.url, ENV.SITE_URL).href,
+          ...locales.flatMap((locale) =>
+            source.getPages(locale).map((page) => ({
+              url: localizeUrl(new URL(page.url, ENV.SITE_URL), { locale }).href,
               lastmod: page.data.publishedAt.toISOString(),
               changefreq: EnumChangefreq.WEEKLY,
               priority: 0.5,
             })),
+          ),
         ]
 
         const stream = new SitemapStream({

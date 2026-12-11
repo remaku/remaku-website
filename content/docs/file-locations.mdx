@@ -5,21 +5,21 @@ icon: Folder
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-import { File, Folder, Files } from 'fumadocs-ui/components/files'
+## Open the macro folder
 
-All macros, templates, and settings are stored under `Documents\remaku\`.
+Choose **File → Open macro folder**. Rust Remaku stores user data under `%APPDATA%\Remaku`, separately from the installed application in `%LOCALAPPDATA%\Remaku`.
 
-<Files>
-  <File name='config.json' />
-  <Folder name='macros' defaultOpen>
-    <File name='&lt;macro_id&gt;.json' />
-  </Folder>
-  <Folder name='templates' defaultOpen>
-    <Folder name='&lt;macro_name&gt;' defaultOpen>
-      <File name='&lt;template_id&gt;.png' />
-    </Folder>
-  </Folder>
-  <Folder name='logs' defaultOpen>
-    <File name='remaku.log' />
-  </Folder>
-</Files>
+![The File menu includes Open macro folder and library backup actions.](/images/docs/file-locations/file-locations.png)
+
+| Path under the data folder  | Contents                                              |
+| --------------------------- | ----------------------------------------------------- |
+| `settings.json`             | Preferences, library organization, and local bindings |
+| `macros/<id>/macro.json`    | Current macro document                                |
+| `macros/<id>/previous.json` | Previous saved revision when available                |
+| `macros/<id>/assets/`       | Template PNGs                                         |
+| `trash/`                    | Macros moved to Trash                                 |
+| `logs/`                     | Execution log and retained run history                |
+
+## Share or back up
+
+Export a macro ZIP to share one Rust-format macro and its referenced PNGs. Use **File → Export library backup** for a backup of the library, including retained revisions, Trash, and local preferences. Keep backups private if they contain captured images or personal data.

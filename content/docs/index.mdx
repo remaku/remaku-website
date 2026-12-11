@@ -5,24 +5,20 @@ icon: Download
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-Remaku is an open-source, visual, image-recognition-driven desktop macro tool for Windows. It helps you build automation workflows from screenshots, keyboard input, mouse actions, waits, loops, and branches without writing code.
+Remaku is a visual macro recorder and player for Windows. This documentation describes the **Rust rewrite**, which has not been publicly released yet.
 
-## Download
+## Try a development build
 
-Download the latest installer from GitHub Releases: [Download Latest](https://github.com/remaku/remaku/releases/latest/download/Remaku_Setup.exe)
+There is no public Rust installer yet. To run the current build from source, follow the Windows setup in [Contributing](/docs/contributing).
 
-You can also visit the project on [GitHub](https://github.com/remaku/remaku).
+## Record and replay a first macro
 
-## Installation Notes
+1. Open **Help → Choose a first task** and choose **Record a desktop task**.
+2. Name the macro and choose **Use the practice window**. You can type in its text field, drag an item, or click the image to increase the counter.
+3. Choose **Record window** and perform the actions. Use **Stop** to insert the recorded steps.
+4. Reset the practice data, return to Remaku, and run the macro. Check that the same actions happen in the practice window.
 
-On first run, Windows SmartScreen may show a "Windows protected your PC" warning. Click "More info" then "Run anyway" to proceed.
+![The first-task menu offers recording, image matching, and running a shared macro.](/images/docs/getting-started/first-task.png)
+![The editor shows a macro library, a step tree with a loop and branches, and the property inspector.](/images/docs/getting-started/editor-overview.png)
 
-This warning is harmless. It appears because the executable is not code-signed. This project is open-source software; code-signing certificates cost $200+ per year and are not currently used.
-
-## Basic Workflow
-
-1. Create a macro.
-2. Capture or choose template images.
-3. Add steps such as key presses, mouse actions, delays, image waits, branches, and loops.
-4. Set a target window and optional hotkey.
-5. Run the macro and watch the status bar or overlay for progress.
+Next, learn how to [edit steps](/docs/step-editing), [target a window](/docs/window-management), or [react to an image](/docs/image-recognition).

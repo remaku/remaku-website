@@ -5,24 +5,20 @@ icon: Download
 publishedAt: '2026-06-18T09:33:00Z'
 ---
 
-Remaku 是开源、可视化、以图像识别为核心的 Windows 桌面宏工具。你可以用截图、键盘输入、鼠标动作、等待、循环与分支创建自动化流程，不需要写代码。
+Remaku 是 Windows 上的可视化宏录制与播放工具。本文档介绍尚未公开发布的 **Rust 重写版**。
 
-## 下载
+## 试用开发版本
 
-从 GitHub Releases 下载最新版安装程序：[下载最新版](https://github.com/remaku/remaku/releases/latest/download/Remaku_Setup.exe)
+Rust 版尚未提供公开安装程序。如需从源代码运行，请按照[参与开发](/docs/contributing)的 Windows 设置步骤操作。
 
-你也可以前往 [GitHub](https://github.com/remaku/remaku)。
+## 录制并播放第一个宏
 
-## 安装注意事项
+1. 在帮助菜单中打开起始任务，选择录制桌面任务。
+2. 为宏命名并选择练习窗口。你可以在文本框中输入、拖动物件，或点击图案增加计数。
+3. 录制窗口操作，完成后点击停止，将录制结果插入宏。
+4. 重置练习数据，返回 Remaku 播放宏，确认练习窗口重现相同操作。
 
-首次运行时，Windows SmartScreen 可能会显示"Windows 已保护你的电脑"警告，点击"更多信息"->"仍要运行"即可正常执行。
+![起始任务可选择录制、对图像作出反应或运行分享的宏。](/images/docs/getting-started/first-task.zh-CN.png)
+![编辑器显示宏库、包含循环与分支的步骤树，以及属性面板。](/images/docs/getting-started/editor-overview.zh-CN.png)
 
-这个警告无害，原因是程序没有经过代码签名。本项目是开源软件，代码签名证书每年需要 $200 美元以上，因此目前没有签名。
-
-## 基本流程
-
-1. 创建宏。
-2. 捕获或选择模板图片。
-3. 添加按键、鼠标动作、等待图片、分支与循环等步骤。
-4. 设置目标窗口与可选热键。
-5. 运行宏，通过状态栏或浮窗查看进度。
+接下来可以阅读[步骤编辑](/docs/step-editing)、[窗口管理](/docs/window-management)或[图像识别](/docs/image-recognition)。
