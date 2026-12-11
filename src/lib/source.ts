@@ -9,7 +9,7 @@ import { isLocale, localizeHref } from '@/paraglide/runtime'
 import { i18n } from './i18n'
 import { SITE } from './site'
 
-export const docs = defineDocs({
+const docs = defineDocs({
   dir: 'content/docs',
   docs: {
     compiler: 'satteri',
